@@ -1,0 +1,294 @@
+/* popup.css — CleanSearch AI */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.hidden { display: none !important; }
+
+body {
+  width: 420px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #e8e8f0;
+  font-size: 14px;
+}
+
+/* ── Header ──────────────────────────────── */
+.header {
+  background: #16213e;
+  border-bottom: 1px solid #0f3460;
+  padding: 12px 16px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.logo-icon { font-size: 20px; }
+.logo-text { font-size: 18px; font-weight: 700; color: #e8e8f0; }
+.logo-ai   { color: #4ecca3; }
+
+.tabs { display: flex; }
+
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #8888a8;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px 16px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tab:hover { color: #e8e8f0; }
+.tab.active { color: #4ecca3; border-bottom-color: #4ecca3; }
+
+/* ── Panels ──────────────────────────────── */
+.panel { padding: 14px 16px 16px; }
+
+/* ── Provider Badge ──────────────────────── */
+.provider-badge {
+  background: #0f3460;
+  border-radius: 20px;
+  color: #a0a0c0;
+  font-size: 12px;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  text-align: center;
+  cursor: default;
+}
+
+/* ── Input Area ─────────────────────────── */
+textarea {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  color: #e8e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  padding: 10px;
+  resize: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+textarea:focus { border-color: #4ecca3; outline: none; }
+textarea::placeholder { color: #555577; }
+
+.controls {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.hint {
+  color: #555577;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+/* ── Toggle ─────────────────────────────── */
+.toggle-label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: #8888a8;
+}
+
+input[type="checkbox"] { display: none; }
+
+.toggle-track {
+  background: #0f3460;
+  border-radius: 10px;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 18px;
+  position: relative;
+  transition: background 0.2s;
+  width: 32px;
+}
+.toggle-track::after {
+  background: #555577;
+  border-radius: 50%;
+  content: '';
+  height: 12px;
+  left: 3px;
+  position: absolute;
+  top: 3px;
+  transition: transform 0.2s, background 0.2s;
+  width: 12px;
+}
+input[type="checkbox"]:checked + .toggle-track { background: #145a48; }
+input[type="checkbox"]:checked + .toggle-track::after {
+  background: #4ecca3;
+  transform: translateX(14px);
+}
+
+/* ── Buttons ─────────────────────────────── */
+.btn-primary {
+  background: #4ecca3;
+  border: none;
+  border-radius: 6px;
+  color: #1a1a2e;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  transition: background 0.2s, opacity 0.2s;
+  white-space: nowrap;
+}
+.btn-primary:hover:not(:disabled) { background: #3ab894; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary.full-width { width: 100%; padding: 10px; font-size: 14px; }
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: #8888a8;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  transition: color 0.2s;
+}
+.btn-icon:hover { color: #e8e8f0; }
+
+/* ── Loading ─────────────────────────────── */
+.loading {
+  align-items: center;
+  color: #8888a8;
+  display: flex;
+  font-size: 13px;
+  gap: 10px;
+  justify-content: center;
+  padding: 16px;
+}
+.spinner {
+  animation: spin 0.8s linear infinite;
+  border: 2px solid #0f3460;
+  border-top-color: #4ecca3;
+  border-radius: 50%;
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Error ───────────────────────────────── */
+.error-area {
+  background: #2a1020;
+  border: 1px solid #8b2040;
+  border-radius: 8px;
+  color: #ff6b8a;
+  font-size: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  word-break: break-word;
+}
+
+/* ── Response ────────────────────────────── */
+.response-area {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  margin-top: 12px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.response-header {
+  align-items: center;
+  border-bottom: 1px solid #0f3460;
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 12px;
+  position: sticky;
+  top: 0;
+  background: #16213e;
+}
+.response-header span {
+  color: #4ecca3;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.response-text {
+  color: #c8c8e0;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Settings ────────────────────────────── */
+.settings-section {
+  border-bottom: 1px solid #0f3460;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+}
+.settings-section:last-child { border-bottom: none; }
+
+.section-title {
+  color: #8888a8;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.select, .input {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  color: #e8e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+.select:focus, .input:focus { border-color: #4ecca3; outline: none; }
+
+.api-key-row { display: flex; gap: 4px; margin-bottom: 4px; }
+.api-key-row .input { margin-bottom: 0; flex: 1; }
+
+.get-key-link {
+  color: #4ecca3;
+  display: block;
+  font-size: 12px;
+  margin-bottom: 6px;
+  text-decoration: none;
+}
+.get-key-link:hover { text-decoration: underline; }
+
+.toggle-row {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  color: #c8c8e0;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.toggle-row:last-child { margin-bottom: 0; }
+
+/* ── Settings Footer ─────────────────────── */
+.settings-footer { margin-top: 4px; }
+.save-status {
+  color: #4ecca3;
+  font-size: 13px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ── Scrollbar ───────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #0f3460; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #4ecca3; }

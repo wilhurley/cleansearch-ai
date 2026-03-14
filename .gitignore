@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Never commit API keys or secrets
+.env
+*.env
+secrets.json
+
+# Build artifacts
+dist/
+*.zip

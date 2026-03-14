@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanSearch AI</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🔍</span>
+        <span class="logo-text">CleanSearch <span class="logo-ai">AI</span></span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="ask">Ask AI</button>
+        <button class="tab" data-tab="settings">⚙ Settings</button>
+      </div>
+    </header>
+
+    <!-- ── Ask AI Tab ─────────────────────────────── -->
+    <div class="panel" id="panel-ask">
+
+      <div class="provider-badge">
+        <span id="badge-text">Configure AI in Settings →</span>
+      </div>
+
+      <div class="input-area">
+        <textarea
+          id="question"
+          placeholder="Ask about this page, or anything..."
+          rows="3"
+        ></textarea>
+        <div class="controls">
+          <label class="toggle-label">
+            <input type="checkbox" id="include-page" checked>
+            <span class="toggle-track"></span>
+            <span>Include page content</span>
+          </label>
+          <button id="send-btn" class="btn-primary" disabled>Ask ↵</button>
+        </div>
+        <p class="hint">Ctrl+Enter to send &nbsp;·&nbsp; Works on any website</p>
+      </div>
+
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Thinking...</span>
+      </div>
+
+      <div id="error-area" class="error-area hidden"></div>
+
+      <div id="response-area" class="response-area hidden">
+        <div class="response-header">
+          <span id="response-provider"></span>
+          <button id="clear-btn" class="btn-icon" title="Clear response">✕</button>
+        </div>
+        <div id="response-text" class="response-text"></div>
+      </div>
+
+    </div>
+
+    <!-- ── Settings Tab ───────────────────────────── -->
+    <div class="panel hidden" id="panel-settings">
+
+      <div class="settings-section">
+        <h3 class="section-title">AI Provider</h3>
+        <select id="provider-select" class="select">
+          <option value="openai">OpenAI (ChatGPT)</option>
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="gemini">Google (Gemini)</option>
+          <option value="grok">xAI (Grok)</option>
+        </select>
+        <select id="model-select" class="select"></select>
+        <div class="api-key-row">
+          <input type="password" id="api-key" class="input" placeholder="Paste your API key here">
+          <button id="toggle-key" class="btn-icon" title="Show / hide key">👁</button>
+        </div>
+        <a id="get-key-link" href="#" target="_blank" class="get-key-link">Get your API key →</a>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="section-title">Features</h3>
+        <label class="toggle-row">
+          <span>Remove Google ads</span>
+          <input type="checkbox" id="remove-ads" checked>
+          <span class="toggle-track"></span>
+        </label>
+        <label class="toggle-row">
+          <span>Clean up leftover "Sponsored" labels</span>
+          <input type="checkbox" id="clean-labels" checked>
+          <span class="toggle-track"></span>
+        </label>
+        <label class="toggle-row">
+          <span>Hide AI Overview block</span>
+          <input type="checkbox" id="hide-ai-overview">
+          <span class="toggle-track"></span>
+        </label>
+        <label class="toggle-row">
+          <span>Show badge when ads removed</span>
+          <input type="checkbox" id="show-badge" checked>
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="settings-footer">
+        <button id="save-btn" class="btn-primary full-width">Save Settings</button>
+        <div id="save-status" class="save-status hidden">✓ Settings saved!</div>
+      </div>
+
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

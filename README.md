@@ -1,12 +1,19 @@
-# CleanSearch AI — Chrome Extension
+# CleanSearch AI
 
-A Chrome Extension that removes Google ads from search results and lets you ask AI questions about any page you're browsing. Supports OpenAI (GPT-4), Anthropic (Claude), Google (Gemini), and xAI (Grok).
+CleanSearch‑AI transforms Google Search into a fast, clean, ad‑free experience. It removes ads, sponsored blocks, and injected clutter so you can focus on real results. The extension works primarily on your device using local processing, and it can optionally connect to multiple AI providers for enhanced features. If you choose to enable AI features, you supply your own API key. Your key is never collected, stored, or transmitted anywhere except directly to the provider you select.
+
+CleanSearch‑AI automatically removes top and bottom ads, inline sponsored results, shopping ads, product carousels, "related products and services" blocks, and dynamically injected or delayed‑load ads. It also cleans up visual clutter that slows down your search experience.
+
+CleanSearch‑AI is compatible with Chrome, Edge, Brave, and other Chromium‑based browsers.
 
 ---
 
 ## Features
 
-- **Ad Removal** — Automatically hides sponsored ads from Google Search results
+- **Real‑time ad removal** — Automatically hides top ads, bottom ads, inline sponsored results, shopping ads, product carousels, and "related products and services" blocks
+- **Dynamic ad blocking** — Catches delayed‑load and scroll‑triggered ads via MutationObserver
+- **Sponsored label cleanup** — Removes orphaned "Sponsored" and "Sponsored results" text labels Google injects into the DOM
+- **Optional AI Overview toggle** — Hide or keep Google's AI answer block — your choice
 - **Ask AI about any page** — Click the extension icon on any website and ask a question; the AI reads the page content for context
 - **Multi-provider AI** — Choose your preferred AI assistant:
   - OpenAI: GPT-4o mini, GPT-4o
@@ -88,9 +95,12 @@ cleansearch/
 
 ## Privacy
 
-- API keys are stored locally in `chrome.storage.local` and never leave your device except for direct calls to the AI provider you chose
-- Page content is only sent to the AI when you actively click "Ask" with "Include page content" enabled
-- No analytics, no tracking, no data collection
+CleanSearch‑AI is privacy‑first: it does not track you, collect data, or send information to external servers. All core functionality runs locally in your browser.
+
+- **No data collection** — no analytics, no tracking, no telemetry
+- **API keys stay on your device** — stored locally in `chrome.storage.local` and only used to communicate directly with the AI provider you choose
+- **Page content is opt‑in** — only sent to the AI when you actively click "Ask" with "Include page content" enabled
+- **AI features are optional** — the extension works fully without any API key
 
 ---
 
